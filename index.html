@@ -12,6 +12,7 @@
   />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="intro-film.css?v=1" />
 </head>
 
 <body>
@@ -29,6 +30,7 @@
           <img src="logo.png" alt="Haulin Assets logo" />
         </a>
 
+        <button class="watch-film" id="watchFilm" aria-haspopup="dialog" aria-label="Let us show you — play Haulin Assets introduction"><span class="invite-title">Let us<br>show you.</span><span class="invite-photo"><span class="invite-play" aria-hidden="true">▶</span></span><span class="invite-foot">See us work</span></button>
         <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
           <span class="menu-icon"></span>
         </button>
@@ -369,6 +371,8 @@
     </a>
   </div>
 
+  <dialog id="filmDialog" aria-labelledby="filmTitle"><div class="film-top"><h2 id="filmTitle">See what we do.</h2><button id="filmClose" aria-label="Close video">×</button></div><video id="promoVideo" controls playsinline preload="none" src="Haulin_Assets_Have_a_FAST_Day.mp4"></video><p>Have a FAST day!</p></dialog>
   <script src="script.js"></script>
+  <script src="intro-film.js?v=1"></script>
 </body>
 </html>
