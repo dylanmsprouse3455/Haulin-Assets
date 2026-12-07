@@ -996,3 +996,12 @@ button.material-card {
 button.material-card > .material-img {
   flex: none;
 }
+
+/* Finish the two-column phone grid with one centered square. */
+@media (max-width: 480px) {
+  .material-grid > .material-inquiry-card {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
+  }
+}
