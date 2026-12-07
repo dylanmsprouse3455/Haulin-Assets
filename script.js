@@ -64,6 +64,17 @@ document.addEventListener("DOMContentLoaded", () => {
         "Topsoil is available screened or unscreened. It’s best for growing grass and plants or finishing a surface, not for deep structural fill."
     },
 
+    compost: {
+      title: "Compost",
+      img: null,
+      description:
+        "Compost adds organic matter to soil and is commonly used to improve garden and landscaping soil.",
+      uses:
+        "Gardens, flower beds, soil improvement, and landscaping.",
+      notes:
+        "Call to confirm the available compost type, price, and suitability for your project."
+    },
+
     mulch: {
       title: "Mulch",
       img: "mulch.png",
@@ -83,7 +94,18 @@ document.addEventListener("DOMContentLoaded", () => {
       uses:
         "Driveways, muddy entrances, job sites, access roads, rough parking areas, and farm/property roads.",
       notes:
-        "Crushed blue shale can be a cheaper alternative to expensive quarry stone for many practical jobs. Shale is also available seven days a week."
+        "Shale is available seven days a week. Call to confirm the type of shale that fits your project."
+    },
+
+    "crushed-blue-shale": {
+      title: "Crushed Blue Shale",
+      img: null,
+      description:
+        "Crushed blue shale can be an affordable alternative to two-inch quarry stone for many practical hauling projects.",
+      uses:
+        "Driveways, muddy areas, job site entrances, access roads, and rough parking areas.",
+      notes:
+        "Available seven days a week. Call to confirm whether crushed blue shale is suitable for your project and to confirm delivered pricing."
     },
 
     sand: {
@@ -116,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
       uses:
         "Job site cleanup, tear-outs, construction debris, property cleanup, and hauling unwanted material.",
       notes:
-        "Some demo material may require special disposal depending on what it contains. Details should be confirmed before hauling."
+        "Some demo material may require special disposal. We do not haul asphalt or nuclear waste. Confirm material details before hauling."
     }
   };
 
@@ -144,8 +166,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const material = materialData[materialKey];
     if (!material) return;
 
-    materialModalImg.src = material.img;
-    materialModalImg.alt = `${material.title} material`;
+    materialModalImg.hidden = !material.img;
+    if (material.img) {
+      materialModalImg.src = material.img;
+      materialModalImg.alt = `${material.title} material`;
+    } else {
+      materialModalImg.removeAttribute("src");
+      materialModalImg.alt = "";
+    }
     materialModalTitle.textContent = material.title;
     materialModalDescription.textContent = material.description;
     materialModalUses.textContent = material.uses;
