@@ -1,72 +1,36 @@
-.material-grid.material-grid--stickers{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.material-grid--stickers button.material-card{position:relative;min-width:0;border:2px solid var(--edge);border-radius:17px;box-shadow:0 4px 12px #10254913;background:white;isolation:isolate;--edge:#164ca3}
-.material-grid--stickers button[data-accent=red]{--edge:#b82030}
-.material-grid--stickers button.material-card>.material-img{height:clamp(116px,36vw,200px);width:100%;object-fit:cover}
-.material-grid--stickers button.material-card>.material-photo-blank{background:#edf2f8}
-.material-grid--stickers .material-sticker{position:relative;display:grid;grid-template-columns:clamp(22px,8vw,48px) minmax(0,1fr);align-items:center;gap:7px;min-height:53px;margin-top:-29px;padding:10px 8px 1px;background:linear-gradient(0deg,#fff 43%,#fff0 99%);text-align:left}
-.material-grid--stickers .material-badge{width:100%;aspect-ratio:1;display:grid;place-items:center;color:#fff;background:#102549;border:2px solid white;border-radius:9px;box-shadow:0 0 0 1.5px #102549,1px 3px 0 var(--edge);transform:rotate(-6deg)}
-.material-grid--stickers .material-badge svg{width:76%;height:76%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.material-grid--stickers .material-name{font:950 italic clamp(.83rem,4.02vw,1.65rem)/.98 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:#102549;-webkit-text-stroke:3px white;paint-order:stroke fill;filter:drop-shadow(1px 1px 0 var(--edge));overflow-wrap:normal}
-.material-grid--stickers button.material-card p{padding:5px 9px 12px;margin:0;color:#1c2a40;font:500 clamp(.77rem,3.45vw,.99rem)/1.25 system-ui;text-align:left}
-.material-grid--stickers button.material-card p::before{content:"";display:block;width:28px;height:3px;background:#b82030;border-radius:5px;margin:0 0 5px}
-@media(min-width:700px){.material-grid.material-grid--stickers{grid-template-columns:repeat(3,minmax(0,1fr))}
-.material-grid--stickers .material-sticker{padding-inline:12px}.material-grid--stickers button.material-card p{padding-inline:13px}}
-@media(min-width:1000px){.material-grid.material-grid--stickers{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:360px){.material-grid--stickers .material-sticker{gap:5px;padding-inline:6px}
-.material-grid--stickers .material-name{font-size:.81rem}}
-@media(hover:none){.material-grid--stickers .material-card:hover{transform:none}}
-
-
-/* Each badge is a small cutout illustration rather than a generic square glyph. */
-.material-grid--stickers .material-badge {
-  color:#102b54;background:none;border:0;box-shadow:none;
-  border-radius:0;transform:none;
-}
-.material-grid--stickers .material-badge svg {
-  width:105%;height:105%;overflow:visible;fill:#102b54;stroke:white;
-  stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;
-  filter:drop-shadow(.7px 0 #173358) drop-shadow(-.6px 0 #173358) drop-shadow(0 1px #173358);
-}
-.material-grid--stickers .material-badge .icon-detail {fill:none;stroke:white;stroke-width:1.1}
-.material-grid--stickers .material-badge .icon-arrows {fill:none;stroke:#102b54;stroke-width:2.1}
-@media(max-width:480px){
-
-.material-grid--stickers .material-grid--stickers .material-sticker{grid-template-columns:clamp(30px,9vw,40px) minmax(0,1fr);gap:6px}
-}
-
 /* Temporary inquiry tile while the illustrated artwork is in progress. */
-.material-grid--stickers > .material-inquiry-card {
+.material-grid--optimized > .material-inquiry-card {
   grid-column:1/-1; justify-self:center; width:min(100%,590px);
   display:flex; flex-direction:column; align-items:stretch; gap:16px;
   aspect-ratio:auto; color:#111; background:#f9f9f9;
   border:1px solid #dedede; border-radius:22px; padding:16px;
   text-decoration:none; box-shadow:none;
 }
-.material-grid--stickers .inquiry-heading {
+.material-grid--optimized .inquiry-heading {
   display:grid; grid-template-columns:32px minmax(0,1fr);
   align-items:center; gap:12px; text-align:left;
 }
-.material-grid--stickers .inquiry-heading svg { width:32px; color:#565656 }
-.material-grid--stickers .inquiry-heading strong {
+.material-grid--optimized .inquiry-heading svg { width:32px; color:#565656 }
+.material-grid--optimized .inquiry-heading strong {
   display:block; font:750 clamp(1.05rem,4.4vw,1.5rem)/1.13 system-ui,sans-serif;
 }
-.material-grid--stickers .inquiry-description {
+.material-grid--optimized .inquiry-description {
   display:block; margin-top:5px; color:#555; font:500 .96rem/1.25 system-ui,sans-serif;
 }
-.material-grid--stickers .inquiry-label {
+.material-grid--optimized .inquiry-label {
   display:flex; align-items:center; justify-content:center; gap:12px; min-height:50px;
   padding:10px; border-radius:13px; color:white; background:#bc0f28;
   font:800 1rem/1.15 system-ui,sans-serif; text-align:center;
 }
-.material-grid--stickers .material-inquiry-card:hover .inquiry-label { background:#a20c22 }
+.material-grid--optimized .material-inquiry-card:hover .inquiry-label { background:#a20c22 }
 
 /* Keep the photo slot useful while the file is loading or unavailable. */
-.material-grid--stickers .material-photo-frame {
+.material-grid--optimized .material-photo-frame {
   display:block; overflow:hidden; background:#edf2f8;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='40' viewBox='0 0 46 40' fill='none' stroke='%2393a5bc' stroke-width='2.1'%3E%3Crect x='3' y='3' width='40' height='34' rx='6'/%3E%3Cpath d='m5 31 10-11 7 6 6-8 13 12'/%3E%3Ccircle cx='16' cy='13' r='3'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:center;
 }
-.material-grid--stickers .material-photo-frame > img {
+.material-grid--optimized .material-photo-frame > img {
   display:block; width:100%; height:100%; object-fit:cover;
 }
-.material-grid--stickers .material-photo-frame > img[hidden] { display:none; }
+.material-grid--optimized .material-photo-frame > img[hidden] { display:none; }
