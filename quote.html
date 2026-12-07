@@ -52,7 +52,7 @@
       </section>
 
       <section class="wizard-section">
-        <form id="quoteWizard" class="wizard-form">
+        <p style="padding:0 10px">We use your contact details, delivery address, and any photos to review your request and follow up. Upload jobsite photos only, not IDs or payment information.</p><form id="quoteWizard" class="wizard-form" action="#" method="POST" novalidate>
 
           <div class="wizard-progress">
             <div class="wizard-progress-bar" id="progressBar"></div>
@@ -173,6 +173,7 @@
                 Top Soil
               </button>
 
+              <button type="button" class="choice-btn" data-name="Material" data-value="Compost">Compost</button>
               <button type="button" class="choice-btn" data-name="Material" data-value="Mulch">
                 Mulch
               </button>
@@ -271,15 +272,6 @@
                 <option>Other / Not Sure</option>
               </select>
             </label>
-
-            <label>
-              Pickup Location, If Different
-              <input
-                type="text"
-                name="Pickup Location"
-                placeholder="Leave blank if you are not sure"
-              />
-            </label>
           </div>
 
           <!-- STEP 7 -->
@@ -339,9 +331,10 @@
               </button>
             </div>
 
-            <label class="date-field">
-              Specific Date, If You Have One
-              <input type="text" name="Specific Date" placeholder="Example: Saturday morning, June 15, etc." />
+            <label class="date-field" id="requestedDateField" hidden style="display:none">
+              Requested delivery date
+              <input type="date" name="Specific Date" id="requestedDate" disabled aria-label="Requested delivery date" />
+              <small style="font-weight:400">Select your preferred date. TJ will confirm availability.</small>
             </label>
           </div>
 
@@ -398,8 +391,9 @@
                 />
               </label>
 
+              <div id="photoPreview" aria-live="polite" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div><p id="photoStatus" role="status"></p>
               <p class="form-note-dark">
-                If photos do not attach automatically, we may ask you to text them after submitting.
+                Up to 3 photos. Photos are compressed on your phone and held only in this page until you submit.
               </p>
             </div>
           </div>
@@ -464,9 +458,10 @@
               This is an estimate request only. Final pricing must be confirmed before delivery.
             </p>
 
-            <button class="btn btn-red" type="submit">Send Quote Request</button>
+            <button class="btn btn-red" type="submit" disabled>Send quote request</button>
           </div>
 
+          <p id="wizardStatus" role="status" aria-live="polite" style="white-space:pre-wrap; margin:12px 0; font-weight:600"></p>
           <div class="wizard-controls">
             <button type="button" class="btn btn-blue" id="backBtn">Back</button>
             <button type="button" class="btn btn-red" id="nextBtn">Next</button>
@@ -496,6 +491,6 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="quote.js"></script>
+  <script type="module" src="quote.js?v=live-20261207-1"></script>
 </body>
 </html>
