@@ -8,10 +8,10 @@
 
   <meta
     name="description"
-    content="Haulin Assets provides dump truck hauling, shale, rock, fill dirt, top soil, mulch, sand, concrete block, and material delivery in Limestone, Tennessee and surrounding areas."
+    content="Haulin Assets provides dump truck hauling, shale, crushed blue shale, rock, fill dirt, top soil, compost, mulch, sand, concrete block, and material delivery in Limestone, Tennessee and surrounding areas."
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=ha001" />
   <link rel="stylesheet" href="intro-film.css?v=1" />
   <link rel="stylesheet" href="desktop.css?v=1" />
 </head>
@@ -39,7 +39,7 @@
 
       <nav class="nav" id="nav">
         <a href="#services">Services</a>
-        <a href="#blue-shale">Blue Shale</a>
+        <a href="#blue-shale">Crushed Blue Shale</a>
         <a href="#availability">Availability</a>
         <a href="#service-area">Service Area</a>
         <a href="#rates">Rates</a>
@@ -85,60 +85,78 @@
         <div class="service-grid material-grid">
 
           <button class="service-card material-card" data-material="rock">
-            <img src="rock.png" alt="Rock material" class="material-img" />
+            <img src="rock.png" alt="Rock material" class="material-img" loading="lazy" decoding="async" />
             <h3>Rock</h3>
             <p>Driveways, drainage, base layers</p>
           </button>
 
           <button class="service-card material-card" data-material="fill-dirt">
-            <img src="fill-dirt.png" alt="Fill dirt material" class="material-img" />
+            <img src="fill-dirt.png" alt="Fill dirt material" class="material-img" loading="lazy" decoding="async" />
             <h3>Fill Dirt</h3>
             <p>Leveling, filling holes, grading</p>
           </button>
 
           <button class="service-card material-card" data-material="top-soil">
-            <img src="top-soil.png" alt="Top soil material" class="material-img" />
+            <img src="top-soil.png" alt="Top soil material" class="material-img" loading="lazy" decoding="async" />
             <h3>Top Soil</h3>
             <p>Lawns, gardens, landscaping</p>
           </button>
 
+          <button class="service-card material-card" data-material="compost">
+            <div class="material-img material-photo-pending" aria-hidden="true">Compost</div>
+            <h3>Compost</h3>
+            <p>Soil improvement, gardens, landscaping</p>
+          </button>
+
           <button class="service-card material-card" data-material="mulch">
-            <img src="mulch.png" alt="Mulch material" class="material-img" />
+            <img src="mulch.png" alt="Mulch material" class="material-img" loading="lazy" decoding="async" />
             <h3>Mulch</h3>
             <p>Flower beds, curb appeal, moisture control</p>
           </button>
 
           <button class="service-card material-card" data-material="shale">
-            <img src="shale.png" alt="Shale material" class="material-img" />
+            <img src="shale.png" alt="Shale material" class="material-img" loading="lazy" decoding="async" />
             <h3>Shale</h3>
             <p>Driveways, muddy areas, access roads</p>
           </button>
 
+          <button class="service-card material-card" data-material="crushed-blue-shale">
+            <div class="material-img material-photo-pending" aria-hidden="true">Crushed Blue Shale</div>
+            <h3>Crushed Blue Shale</h3>
+            <p>Driveways, entrances, access roads</p>
+          </button>
+
           <button class="service-card material-card" data-material="sand">
-            <img src="sand.png" alt="Sand material" class="material-img" />
+            <img src="sand.png" alt="Sand material" class="material-img" loading="lazy" decoding="async" />
             <h3>Sand</h3>
             <p>Leveling, bedding, drainage work</p>
           </button>
 
           <button class="service-card material-card" data-material="concrete-block">
-            <img src="concrete-block.png" alt="Concrete block material" class="material-img" />
+            <img src="concrete-block.png" alt="Concrete block material" class="material-img" loading="lazy" decoding="async" />
             <h3>Concrete Block</h3>
             <p>Hauling away block and concrete debris</p>
           </button>
 
           <button class="service-card material-card" data-material="demo-material">
-            <img src="demo-material.png" alt="Demo material" class="material-img" />
+            <img src="demo-material.png" alt="Demo material" class="material-img" loading="lazy" decoding="async" />
             <h3>Demo Material</h3>
             <p>Cleanup, tear-outs, job site debris</p>
           </button>
 
         </div>
 
+        <div class="material-inquiry">
+          <h3>Don't see your material?</h3>
+          <p>Call us with your material and job details to confirm whether we can haul it. We do not haul asphalt or nuclear waste.</p>
+          <a class="btn btn-blue" href="tel:4237910981">Ask About Your Material</a>
+        </div>
+
         <div class="material-modal" id="materialModal">
           <div class="material-modal-content">
             <button class="material-close" id="materialClose" aria-label="Close material details">×</button>
 
-            <img id="materialModalImg" src="" alt="" class="material-modal-img" />
+            <img id="materialModalImg" alt="" class="material-modal-img" decoding="async" hidden />
 
             <div class="material-modal-body">
               <div class="small">Material Details</div>
@@ -164,13 +182,13 @@
       <section class="blue-shale" id="blue-shale">
         <div class="section-title">
           <div class="small">Available 7 Days a Week</div>
-          <h2>Blue Shale</h2>
+          <h2>Crushed Blue Shale</h2>
           <p>A strong, affordable alternative to expensive quarry stone.</p>
         </div>
 
         <div class="price-box">
           <div class="price-top">
-            <h3>Save Big With Blue Shale</h3>
+            <h3>Save Big With Crushed Blue Shale</h3>
           </div>
 
           <div class="compare">
@@ -240,7 +258,7 @@
           <p>
             Need something hauled that is not listed? Contact us with the pickup location,
             delivery location, and material details, and we’ll let you know what truck
-            and setup fits the job.
+            and setup fits the job. We do not haul asphalt or nuclear waste.
           </p>
         </div>
       </section>
@@ -308,7 +326,7 @@
           <h3>Call for a Quote</h3>
 
           <p>
-            Looking for shale, rock, sand, dirt, mulch, hauling, dumping, or spreading?
+            Looking for shale, crushed blue shale, rock, sand, dirt, compost, mulch, hauling, dumping, or spreading?
             Call us and tell us what you need.
           </p>
 
@@ -330,8 +348,8 @@
           </p>
 
           <p>
-            We focus on practical hauling work: rock, fill dirt, top soil, mulch, shale,
-            sand, concrete block, and demo material hauling.
+            We focus on practical hauling work: rock, fill dirt, top soil, compost, mulch, shale,
+            crushed blue shale, sand, concrete block, and demo material hauling.
           </p>
 
           <p>
@@ -373,7 +391,7 @@
   </div>
 
   <dialog id="filmDialog" aria-labelledby="filmTitle"><div class="film-top"><h2 id="filmTitle">See what we do.</h2><button id="filmClose" aria-label="Close video">×</button></div><video id="promoVideo" controls playsinline preload="none" src="Haulin_Assets_Have_a_FAST_Day.mp4?v=3"></video><p>Have a FAST day!</p></dialog>
-  <script src="script.js"></script>
+  <script src="script.js?v=ha001"></script>
   <script src="intro-film.js?v=1"></script>
 </body>
 </html>
