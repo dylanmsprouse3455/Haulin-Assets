@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       uses:
         "Driveways, drainage, parking areas, base layers, muddy spots, and construction access.",
       notes:
-        "Rock size and type can affect price and availability. Final recommendation depends on the job area and intended use."
+        "Rock comes in sizes from ½ inch to surge stone. Size and type can affect price and availability. The right choice depends on the job site and what you’re using it for."
     },
 
     "fill-dirt": {
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
       uses:
         "Lawns, gardens, flower beds, landscaping, yard repair, and final surface layers.",
       notes:
-        "Top soil is best for growth and finishing. It is usually not used as deep structural fill."
+        "Topsoil is available screened or unscreened. It’s best for growing grass and plants or finishing a surface, not for deep structural fill."
     },
 
     mulch: {
