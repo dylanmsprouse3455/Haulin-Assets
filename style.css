@@ -979,3 +979,10 @@ textarea.form-field {
     padding: 0;
   }
 }
+
+/* Material additions: deliberately blank photo slot and uncropped Mafia art. */
+.material-photo-blank { background: #fff; }
+.material-modal-img[hidden] { display: none; }
+.material-modal-img[hidden] + .material-modal-body { padding-top: 60px; }
+.material-inquiry-card { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; align-self: start; }
+.material-inquiry-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
