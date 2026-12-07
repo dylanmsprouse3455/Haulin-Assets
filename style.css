@@ -986,3 +986,13 @@ textarea.form-field {
 .material-modal-img[hidden] + .material-modal-body { padding-top: 60px; }
 .material-inquiry-card { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; align-self: start; }
 .material-inquiry-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+
+/* Top-align material content in equal-height grid rows. */
+button.material-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+button.material-card > .material-img {
+  flex: none;
+}
