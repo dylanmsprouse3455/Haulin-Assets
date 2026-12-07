@@ -979,3 +979,22 @@ textarea.form-field {
     padding: 0;
   }
 }
+
+/* HA-001: text-first material cards until the correct photos are supplied. */
+.material-photo-pending {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: var(--dark-blue);
+  color: var(--white);
+  font-family: var(--font-heavy);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 4px solid var(--red);
+}
+.material-modal-img[hidden] { display: none; }
+.material-modal-img[hidden] + .material-modal-body { padding-top: 60px; }
+.material-inquiry { margin-top: 22px; padding: 22px 16px; border-radius: var(--radius); background: var(--light); text-align: center; }
+.material-inquiry h3 { color: var(--blue); font-family: var(--font-heavy); text-transform: uppercase; font-size: 1.5rem; }
+.material-inquiry p { margin: 10px 0 16px; color: var(--gray); }
