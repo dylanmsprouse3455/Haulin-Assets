@@ -18,7 +18,7 @@ const datePart=k=>todayParts.find(x=>x.type===k).value;
 dateInput.min=[datePart('year'),datePart('month'),datePart('day')].join('-');
 function syncDate(){const on=steps[7].querySelector('[data-value="Specific Date"].selected')!==null;dateField.hidden=!on;dateField.style.display=on?'':'none';dateInput.disabled=!on;dateInput.required=on;if(!on)dateInput.value='';}
 function message(t){status.textContent=t;}
-function show(i){current=i;steps.forEach((s,j)=>s.classList.toggle('active',j===i));progress.style.width=((i+1)/steps.length*100)+'%';back.style.display=i===0?'none':'inline-flex';next.style.display=i===steps.length-1?'none':'inline-flex';message('');if(i===steps.length-1)renderReview();}
+function show(i){current=i;steps.forEach((s,j)=>s.classList.toggle('active',j===i));progress.style.width=((i+1)/steps.length*100)+'%';back.style.display=i===0?'none':'inline-flex';next.style.display=i===steps.length-1?'none':'inline-flex';message('');if(i===steps.length-1)renderReview();if(!testMode)window.haulinAnalytics?.step(i+1);}
 function collect(){const data={};for(const step of steps){const selected=[...step.querySelectorAll('.choice-btn.selected')];for(const b of selected){const k=b.dataset.name;data[k]=data[k]?data[k]+', '+b.dataset.value:b.dataset.value;}for(const el of step.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')){if(!el.disabled&&el.name&&el.value.trim())data[el.name]=el.value.trim();}}if(data.Timing!=='Specific Date')delete data['Specific Date'];return data;}
 function validate(i){const s=steps[i], choices=s.querySelectorAll('.choice-btn');if(choices.length&&!s.querySelector('.choice-btn.selected'))return 'Please choose an answer before continuing.';
 for(const el of s.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')){if(!el.disabled&&(!el.checkValidity()||(el.required&&!el.value.trim())))return 'Please enter a valid '+(el.name||'answer')+'.';}
@@ -63,9 +63,9 @@ form.addEventListener('submit',async e=>{
   const r=await fetch(QUOTE_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...deliverySnapshot,token:verificationToken})});
   const v=await r.json().catch(()=>({}));
   verificationToken='';if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);
-  if(!r.ok){message(v.message||'We could not confirm your request. Retry this same form or call Haulin Assets.');return;}
-  sent=true;message('We received your quote request. Reference '+v.reference+'.'+(v.receipt==='accepted'?' We sent a confirmation email.':v.receipt==='not_confirmed'?' Your request is in, but we couldn’t confirm the receipt email.':''));
- }catch{verificationToken='';if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);message('We could not confirm your request. Retry this same form or call Haulin Assets.');}
+  if(!r.ok){window.haulinAnalytics?.error();message(v.message||'We could not confirm your request. Retry this same form or call Haulin Assets.');return;}
+  sent=true;if(v.duplicate!==true)window.haulinAnalytics?.complete();message('We received your quote request. Reference '+v.reference+'.'+(v.receipt==='accepted'?' We sent a confirmation email.':v.receipt==='not_confirmed'?' Your request is in, but we couldn’t confirm the receipt email.':''));
+ }catch{window.haulinAnalytics?.error();verificationToken='';if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);message('We could not confirm your request. Retry this same form or call Haulin Assets.');}
  finally{busy=false;submit.disabled=sent;}
 });
 syncDate();show(0);submit.disabled=false;
