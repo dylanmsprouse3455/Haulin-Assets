@@ -81,37 +81,59 @@
           box.remove();
           if(manual)button.focus({preventScroll:true});
         };
+        box.tabIndex=-1;
+        box.className='ha-analytics-card';
+        const wordmark=document.createElement('div');
+        wordmark.className='ha-card-brand';
+        const mark=document.createElement('span');mark.className='ha-card-truck';
+        const truck=document.createElement('img');
+        truck.src='logo.png';truck.alt='';truck.width=1179;truck.height=1281;truck.decoding='async';
+        mark.append(truck);
+        const assets=document.createElement('span');assets.textContent='Assets';
+        const name=document.createElement('span');name.append('Haulin ',assets);
+        wordmark.append(mark,name);
         const close=document.createElement('button');
-        close.type='button';
-        close.textContent='×';
+        close.type='button';close.textContent='×';close.className='ha-card-close';
         close.setAttribute('aria-label',optedIn?'Close analytics preferences':'Close without accepting analytics');
-        close.style.cssText='position:absolute;top:2px;right:2px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:#534c46;font:600 18px/1 system-ui,sans-serif;cursor:pointer';
         close.onclick=()=>{
           if(!getConsent())setConsent('no');
           closeCard();
         };
-        box.tabIndex=-1;
-        box.style.cssText='box-sizing:border-box;position:relative;width:min(100%,450px);margin:14px auto;padding:12px 14px;background:#faf9f7;color:#262322;border:1px solid #ded9d4;border-radius:14px;text-align:left;font:400 14px/1.45 system-ui,sans-serif';
-        const heading=document.createElement('strong');
-        heading.textContent=optedIn?'Analytics is on.':'Hey, Haulin Assets here.';
-        heading.style.cssText='display:block;padding-right:36px;font-size:16px';
-        box.append(heading,close);
-        p.textContent=optedIn?'You can turn it off any time. The site works the same either way.':'If you don’t mind, tap Confirm to allow analytics and help us improve your experience.';
-        p.style.cssText='margin:4px 28px 7px 0;color:inherit';
+        const heading=document.createElement('h2');
+        heading.className='ha-card-title';
+        heading.textContent=optedIn?'Analytics is on.':'Hey, Haulin Assets here!';
+        if(!optedIn){
+          const wave=document.createElement('span');
+          wave.textContent='👋';wave.setAttribute('aria-hidden','true');wave.className='ha-card-wave-emoji';
+          heading.append(' ',wave);
+        }
+        p.className='ha-card-body';
+        p.textContent=optedIn?'You can turn it off any time. The site works the same either way.':'Mind giving us a little help? We use Google Analytics to understand how our website is used and make your experience better.';
         const disclosure=document.createElement('p');
-        disclosure.textContent='Google Analytics may use cookies to count visits, taps and quote requests.';
-        disclosure.style.cssText='font-size:12px;margin:0 0 8px;color:#534c46';
-        const confirm=document.createElement('button');
-        confirm.type='button';
-        confirm.textContent=optedIn?'Turn off analytics':'Confirm';
-        confirm.setAttribute('aria-label',optedIn?'Turn off analytics':'Confirm and allow analytics');
-        confirm.style.cssText='min-height:44px;padding:8px 16px;border:1px solid #4d443e;border-radius:8px;background:#fff;color:#262322;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer';
-        confirm.onclick=()=>{
+        disclosure.className='ha-card-disclosure';
+        const optional=document.createElement('em');
+        optional.textContent='Totally optional.';
+        const cookies=document.createElement('span');
+        cookies.textContent='Google Analytics may use cookies.';
+        disclosure.append(optional,' ',cookies);
+        const action=document.createElement('button');
+        action.type='button';action.className='ha-card-action';
+        action.textContent=optedIn?'Turn off analytics':'Allow analytics';
+        action.onclick=()=>{
           setConsent(optedIn?'no':'yes');
           closeCard();
           if(optedIn)disable();else enable();
         };
-        box.append(p,disclosure,confirm);
+        const accent=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        accent.setAttribute('class','ha-card-accent');
+        accent.setAttribute('viewBox','0 0 340 100');accent.setAttribute('preserveAspectRatio','none');
+        accent.setAttribute('aria-hidden','true');accent.setAttribute('focusable','false');
+        for(const [curve,color] of [['M0 0C93 62 211 88 340 100H0Z','#e7edf7'],['M0 34C86 78 195 99 326 100H0Z','var(--red, #b51622)']]){
+          const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+          path.setAttribute('d',curve);path.setAttribute('fill',color);accent.append(path);
+        }
+        const actions=document.createElement('div');actions.className='ha-card-actions';actions.append(action);
+        box.append(wordmark,close,heading,p,disclosure,actions,accent);
         if(manual){button.after(box);box.focus();}else button.before(box);
         return;
       }
