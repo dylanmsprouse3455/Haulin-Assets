@@ -1,4 +1,4 @@
-/* Haulin Assets public-site analytics. GA4 web stream configured; Clarity pending. Staged only until privacy and browser verification. */
+/* Haulin Assets measurement. Google Analytics loads only after consent. Clarity stays disabled. */
 (() => {
   'use strict';
   const config = Object.freeze({ga4:'G-GVR9765S5K', clarity:''});
@@ -48,17 +48,27 @@
     }
     if(page==='quote'){const s=document.querySelector('.wizard-step.active');if(s)window.haulinAnalytics.step(Number(s.dataset.step))}
   }
+  function disable(){
+    active=false;
+    if(loaded){
+      if(ga)window['ga-disable-'+config.ga4]=true;
+      location.reload();
+    }
+  }
+  window.addEventListener('storage',e=>{
+    if((e.key===key||e.key===null)&&getConsent()!=='yes'&&loaded)disable();
+  });
   function consentUI(){
     if(getConsent()==='yes')enable();
     const button=document.createElement('button');button.type='button';button.textContent='Analytics preferences';button.style.cssText='display:block;margin:12px auto;padding:8px 14px;background:#fff;color:#222;border:1px solid #777;border-radius:8px;cursor:pointer';
-    document.body.append(button);
+    (document.querySelector('footer.footer')||document.querySelector('.page')||document.body).append(button);
     function show(){
       if(document.getElementById('ha-consent'))return;
       const box=document.createElement('aside');box.id='ha-consent';box.setAttribute('aria-label','Optional website analytics');box.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;max-width:420px;margin:auto;z-index:99999;background:#fff;color:#222;padding:16px;border:1px solid #777;border-radius:12px;box-shadow:0 4px 20px #0003';
-      const p=document.createElement('p');p.textContent='Optional analytics help us understand visits, clicks and website performance. We do not send quote form answers, customer contact details or jobsite photos to analytics. You can decline and still use the website.';box.append(p);
+      const p=document.createElement('p');p.textContent='If you allow it, we use Google Analytics to count visits, clicks and completed quote requests. Google Analytics may use cookies. We do not send quote answers, contact details or jobsite photos to Google Analytics. Declining won’t limit the site. You can change your choice in Analytics preferences.';box.append(p);
       for(const [label,v] of [['Allow analytics','yes'],['Decline analytics','no']]){
         const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:10px;margin:5px;border:1px solid #666;border-radius:7px;background:#fff;color:#222;cursor:pointer';
-        b.onclick=()=>{setConsent(v);box.remove();if(v==='yes')enable();else{active=false;if(loaded){if(ga)window['ga-disable-'+config.ga4]=true;location.reload()}}};box.append(b);
+        b.onclick=()=>{setConsent(v);box.remove();if(v==='yes')enable();else disable()};box.append(b);
       }
       document.body.append(box);
     }
