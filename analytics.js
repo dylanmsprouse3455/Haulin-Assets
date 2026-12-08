@@ -60,19 +60,58 @@
   });
   function consentUI(){
     if(getConsent()==='yes')enable();
+    const homeHero=page==='home' ? document.querySelector('main > .hero') : null;
+    const intro=page==='home' ? document.getElementById('introScreen') : null;
+    const introFinished=()=>!intro||getComputedStyle(intro).display==='none';
     const button=document.createElement('button');button.type='button';button.textContent='Analytics preferences';button.style.cssText='display:block;margin:12px auto;padding:8px 14px;background:#fff;color:#222;border:1px solid #777;border-radius:8px;cursor:pointer';
     (document.querySelector('footer.footer')||document.querySelector('.page')||document.body).append(button);
-    function show(){
-      if(document.getElementById('ha-consent'))return;
-      const box=document.createElement('aside');box.id='ha-consent';box.setAttribute('aria-label','Optional website analytics');box.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;max-width:420px;margin:auto;z-index:99999;background:#fff;color:#222;padding:16px;border:1px solid #777;border-radius:12px;box-shadow:0 4px 20px #0003';
-      const p=document.createElement('p');p.textContent='If you allow it, we use Google Analytics to count visits, clicks and completed quote requests. Google Analytics may use cookies. We do not send quote answers, contact details or jobsite photos to Google Analytics. Declining won’t limit the site. You can change your choice in Analytics preferences.';box.append(p);
-      for(const [label,v] of [['Allow analytics','yes'],['Decline analytics','no']]){
-        const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:10px;margin:5px;border:1px solid #666;border-radius:7px;background:#fff;color:#222;cursor:pointer';
-        b.onclick=()=>{setConsent(v);box.remove();if(v==='yes')enable();else disable()};box.append(b);
+    function show(manual=false){
+      if(!introFinished())return;
+      let box=document.getElementById('ha-consent');
+      if(box){
+        if(manual&&homeHero){button.after(box);box.focus();}
+        return;
       }
-      document.body.append(box);
+      box=document.createElement('aside');box.id='ha-consent';box.setAttribute('aria-label','Optional website analytics');
+      const p=document.createElement('p');
+      if(homeHero){
+        box.tabIndex=-1;
+        box.style.cssText='box-sizing:border-box;width:min(calc(100% - 24px),640px);margin:16px auto;padding:14px 16px;background:#faf9f7;color:#262322;border:1px solid #ded9d4;border-radius:14px;text-align:left;font:400 15px/1.45 system-ui,sans-serif';
+        const heading=document.createElement('strong');heading.textContent='Help us improve this site?';heading.style.fontSize='16px';box.append(heading);
+        p.textContent='Optional analytics show us what’s useful. The site works the same either way.';
+        p.style.margin='4px 0 8px';
+      }else{
+        box.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;max-width:420px;margin:auto;z-index:99999;background:#fff;color:#222;padding:16px;border:1px solid #777;border-radius:12px;box-shadow:0 4px 20px #0003';
+        p.textContent='If you allow it, we use Google Analytics to count visits, clicks and completed quote requests. Google Analytics may use cookies. We do not send quote answers, contact details or jobsite photos to Google Analytics. Declining won’t limit the site. You can change your choice in Analytics preferences.';
+      }
+      box.append(p);
+      const actions=homeHero ? document.createElement('div') : box;
+      if(homeHero){actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';box.append(actions);}
+      for(const [label,v] of [['Allow analytics','yes'],[homeHero?'No thanks':'Decline analytics','no']]){
+        const b=document.createElement('button');b.type='button';b.textContent=label;
+        b.style.cssText=homeHero?'min-height:44px;padding:8px 14px;border:1px solid #8a8079;border-radius:8px;background:#fff;color:#262322;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer':'padding:10px;margin:5px;border:1px solid #666;border-radius:7px;background:#fff;color:#222;cursor:pointer';
+        b.onclick=()=>{setConsent(v);box.remove();if(v==='yes')enable();else disable();if(manual&&homeHero)button.focus({preventScroll:true});};actions.append(b);
+      }
+      if(homeHero){
+        const details=document.createElement('details');details.style.marginTop='6px';
+        const more=document.createElement('summary');more.textContent='What gets counted?';more.style.cursor='pointer';
+        const explanation=document.createElement('p');explanation.style.margin='4px 0 0';explanation.textContent='If you allow it, Google Analytics may use cookies to count visits, button taps and completed quote requests. We never send quote answers, contact details or jobsite photos to analytics. Change your choice any time in Analytics preferences.';
+        details.append(more,explanation);box.append(details);
+        if(manual){button.after(box);box.focus();}else homeHero.after(box);
+      }else document.body.append(box);
     }
-    button.onclick=show;if(!getConsent())show();
+    button.onclick=()=>show(true);
+    if(getConsent())return;
+    if(introFinished())show();
+    else{
+      // Reveal the homepage card only when the existing intro actually clears.
+      const observer=new MutationObserver(()=>{
+        if(!introFinished())return;
+        observer.disconnect();
+        if(!getConsent())show();
+      });
+      observer.observe(intro,{attributes:true,attributeFilter:['style','class','hidden']});
+    }
   }
   function init(){
     consentUI();
