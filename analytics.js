@@ -1,7 +1,7 @@
-/* Haulin Assets public-site analytics. IDs intentionally empty pending account setup. */
+/* Haulin Assets public-site analytics. GA4 web stream configured; Clarity pending. Staged only until privacy and browser verification. */
 (() => {
   'use strict';
-  const config = Object.freeze({ga4:'', clarity:''});
+  const config = Object.freeze({ga4:'G-GVR9765S5K', clarity:''});
   const live = ['haulinassetsmafia.com','www.haulinassetsmafia.com'].includes(location.hostname);
   const page = /\/quote\.html$/.test(location.pathname) ? 'quote' : 'home';
   const ga = /^G-[A-Z0-9]+$/.test(config.ga4);
