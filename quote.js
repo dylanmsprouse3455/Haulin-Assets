@@ -64,7 +64,7 @@ form.addEventListener('submit',async e=>{
   const v=await r.json().catch(()=>({}));
   verificationToken='';if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);
   if(!r.ok){window.haulinAnalytics?.error();message(v.message||'We could not confirm your request. Retry this same form or call Haulin Assets.');return;}
-  sent=true;if(v.duplicate!==true)window.haulinAnalytics?.complete();message('We received your quote request. Reference '+v.reference+'.'+(v.receipt==='accepted'?' We sent a confirmation email.':v.receipt==='not_confirmed'?' Your request is in, but we couldn’t confirm the receipt email.':''));
+  sent=true;if(v.duplicate!==true&&typeof v.reference==='string'&&/^HA-(?:[A-F0-9]{4}-){2}[A-F0-9]{4}$/i.test(v.reference))window.haulinAnalytics?.complete();message('We received your quote request. Reference '+v.reference+'.'+(v.receipt==='accepted'?' We sent a confirmation email.':v.receipt==='not_confirmed'?' Your request is in, but we couldn’t confirm the receipt email.':''));
  }catch{window.haulinAnalytics?.error();verificationToken='';if(window.turnstile&&widgetId!==null)window.turnstile.reset(widgetId);message('We could not confirm your request. Retry this same form or call Haulin Assets.');}
  finally{busy=false;submit.disabled=sent;}
 });
