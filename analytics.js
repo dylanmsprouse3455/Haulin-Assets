@@ -61,7 +61,7 @@
   function consentUI(){
     if(getConsent()==='yes')enable();
     const footer=document.querySelector('footer.footer');
-    const footerNotice=page==='home'&&Boolean(footer);
+    const homeNotice=page==='home'&&Boolean(footer);
     const intro=page==='home' ? document.getElementById('introScreen') : null;
     const introFinished=()=>!intro||getComputedStyle(intro).display==='none';
     const button=document.createElement('button');button.type='button';button.textContent='Analytics preferences';button.style.cssText='display:block;margin:12px auto;padding:8px 14px;background:#fff;color:#222;border:1px solid #777;border-radius:8px;cursor:pointer';
@@ -70,16 +70,18 @@
       if(!introFinished())return;
       let box=document.getElementById('ha-consent');
       if(box){
-        if(manual&&footerNotice){button.after(box);box.focus();}
+        if(manual&&homeNotice){box.dataset.fromPreferences='true';box.focus({preventScroll:true});}
         return;
       }
       box=document.createElement('aside');box.id='ha-consent';box.setAttribute('aria-label','Optional website analytics');
       const p=document.createElement('p');
-      if(footerNotice){
+      if(homeNotice){
         const optedIn=getConsent()==='yes';
+        let railObserver;
         const closeCard=()=>{
+          railObserver?.disconnect();
           box.remove();
-          if(manual)button.focus({preventScroll:true});
+          if(manual||box.dataset.fromPreferences==='true')button.focus({preventScroll:true});
         };
         box.tabIndex=-1;
         box.className='ha-analytics-card';
@@ -134,7 +136,15 @@
         }
         const actions=document.createElement('div');actions.className='ha-card-actions';actions.append(action);
         box.append(wordmark,close,heading,p,disclosure,actions,accent);
-        if(manual){button.after(box);box.focus();}else button.before(box);
+        document.body.append(box);
+        // Keep the card above the current mobile Call / Quote / Service Area rail.
+        const rail=document.querySelector('.bottom-bar');
+        if(rail){
+          const measure=()=>box.style.setProperty('--ha-rail-height',rail.getBoundingClientRect().height+'px');
+          measure();
+          if('ResizeObserver' in window){railObserver=new ResizeObserver(measure);railObserver.observe(rail);}
+        }
+        if(manual)box.focus({preventScroll:true});
         return;
       }
       box.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;max-width:420px;margin:auto;z-index:99999;background:#fff;color:#222;padding:16px;border:1px solid #777;border-radius:12px;box-shadow:0 4px 20px #0003';
@@ -151,7 +161,7 @@
     if(getConsent())return;
     if(introFinished())show();
     else{
-      // Reveal the footer card only when the existing logo intro clears.
+      // Reveal the floating card only when the existing logo intro clears.
       const observer=new MutationObserver(()=>{
         if(!introFinished())return;
         observer.disconnect();

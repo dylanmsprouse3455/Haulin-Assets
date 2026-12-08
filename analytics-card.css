@@ -1,11 +1,19 @@
 /* Only the Haulin Assets homepage analytics card. */
 .ha-analytics-card {
-  position: relative;
+  --ha-rail-height: 66px;
+  --ha-bottom: calc(var(--ha-rail-height) + 12px + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  z-index: 90;
+  inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+  bottom: var(--ha-bottom);
   isolation: isolate;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
-  width: min(100%, 590px);
-  margin: 18px auto;
+  max-width: 450px;
+  max-height: calc(100vh - var(--ha-bottom) - 12px);
+  max-height: calc(100dvh - var(--ha-bottom) - max(12px, env(safe-area-inset-top, 0px)));
+  margin: 0 auto;
   padding: clamp(16px, 5vw, 30px);
   border: 1px solid #edf0f4;
   border-radius: clamp(18px, 4vw, 28px);
@@ -111,4 +119,21 @@
   height: 21%;
   pointer-events: none;
   z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .ha-analytics-card {
+    --ha-rail-height: 0px;
+    inset-inline-start: auto;
+    inset-inline-end: max(22px, env(safe-area-inset-right, 0px));
+    width: 450px;
+    margin: 0;
+  }
+}
+@media (max-height: 420px) {
+  .ha-analytics-card { padding: 12px 14px; }
+  .ha-analytics-card .ha-card-brand { margin-bottom: 8px; }
+  .ha-analytics-card .ha-card-title { font-size: 20px; }
+  .ha-analytics-card .ha-card-body { font-size: 14px; }
+  .ha-analytics-card .ha-card-disclosure { margin-top: 6px; margin-bottom: 8px; }
 }
