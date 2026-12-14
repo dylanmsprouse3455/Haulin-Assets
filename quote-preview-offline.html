@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Get a Quote | Haulin Ass ETS ASSets</title>
+
+  <meta
+    name="description"
+    content="Request a hauling quote from Haulin Ass ETS ASSets for dump truck hauling, shale, rock, sand, mulch, top soil, fill dirt, driveway material, and material delivery."
+  />
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><style>:root {
+  --red: #b51622;
+  --blue: #062b63;
+  --dark-blue: #031a3d;
+  --black: #111;
+  --white: #fff;
+  --light: #f4f4f4;
+  --gray: #666;
+  --border: #ddd;
+  --radius: 16px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  --font-main: Arial, Helvetica, sans-serif;
+  --font-heavy: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: #e9e9e9;
+  color: var(--black);
+  line-height: 1.45;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--white);
+  min-height: 100vh;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.18);
+  padding-bottom: 78px;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  min-height: 230px;
+  height: auto;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.logo-wrap {
+  width: 100%;
+  max-width: 72%;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.logo-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  transform: none;
+  transform-origin: center;
+}
+
+.menu-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  background: var(--dark-blue);
+  border-radius: 100px;
+}
+
+.menu-icon::before {
+  transform: translateY(-11px);
+}
+
+.menu-icon::after {
+  transform: translateY(7px);
+}
+
+.nav {
+  display: none;
+  padding: 0 18px 16px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.nav.open {
+  display: block;
+}
+
+.nav a {
+  display: block;
+  padding: 13px 0;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--blue);
+  border-bottom: 1px solid var(--border);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 420px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.2)),
+    url("hero-truck.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 36px 24px;
+  color: var(--white);
+}
+
+.hero-content {
+  max-width: 330px;
+}
+
+.eyebrow {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(3rem, 14vw, 4.6rem);
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--red);
+  display: block;
+}
+
+.hero-list {
+  list-style: none;
+  margin-bottom: 22px;
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.hero-list li::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 34px 18px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.section-title .small {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--red);
+  font-weight: 900;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.section-title h2 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+
+.section-title p {
+  margin-top: 12px;
+  color: var(--gray);
+  font-size: 1rem;
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 16px 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.service-icon {
+  height: 78px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  color: var(--dark-blue);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.service-card h3::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  background: var(--red);
+  margin: 10px auto 0;
+  border-radius: 100px;
+}
+
+/* MATERIAL PHOTO CARDS */
+
+.material-grid {
+  align-items: stretch;
+}
+
+.material-card {
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  padding: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.material-card:hover,
+.material-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.material-card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.material-img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+}
+
+.material-card h3 {
+  padding: 16px 16px 4px;
+}
+
+.material-card h3::after {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.material-card p {
+  padding: 0 16px 18px;
+  color: var(--gray);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.material-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  z-index: 9999;
+}
+
+.material-modal.active {
+  display: flex;
+}
+
+.material-modal-content {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 44px);
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.material-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.material-modal-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.material-modal-body {
+  padding: 24px;
+}
+
+.material-modal-body h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--blue);
+}
+
+.material-modal-body > p {
+  color: var(--gray);
+  margin-bottom: 18px;
+}
+
+.material-info-block {
+  background: var(--light);
+  border-left: 5px solid var(--red);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.material-info-block strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--black);
+}
+
+.material-info-block p {
+  color: var(--gray);
+}
+
+@media (max-width: 600px) {
+  .material-img {
+    height: 130px;
+  }
+
+  .material-modal {
+    padding: 14px;
+  }
+
+  .material-modal-content {
+    max-height: calc(100vh - 28px);
+  }
+
+  .material-modal-img {
+    height: 190px;
+  }
+
+  .material-modal-body {
+    padding: 20px;
+  }
+
+  .material-modal-body h3 {
+    font-size: 1.6rem;
+  }
+}
+
+/* BLUE SHALE */
+
+.blue-shale {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding-top: 38px;
+  padding-bottom: 38px;
+}
+
+.blue-shale .section-title h2,
+.blue-shale .section-title p {
+  color: var(--white);
+}
+
+.price-box {
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.price-top {
+  padding: 18px;
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  border-bottom: 5px solid var(--red);
+}
+
+.price-top h3 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 18px;
+}
+
+.compare-card {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  background: #fafafa;
+}
+
+.compare-card.highlight {
+  border-color: var(--blue);
+  background: #eef5ff;
+}
+
+.compare-card h4 {
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-family: var(--font-heavy);
+  color: var(--red);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.price-note {
+  text-transform: uppercase;
+  font-weight: 900;
+  color: var(--black);
+  font-size: 0.95rem;
+  margin-top: 5px;
+}
+
+.shale-copy {
+  padding: 0 18px 20px;
+  color: #333;
+  text-align: center;
+}
+
+.shale-copy strong {
+  color: var(--red);
+}
+
+/* AVAILABILITY */
+
+.availability {
+  background: var(--light);
+}
+
+.availability-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border-top: 6px solid var(--blue);
+}
+
+.availability-card + .availability-card {
+  margin-top: 16px;
+  border-top-color: var(--red);
+}
+
+.availability-card h3 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  color: var(--blue);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.availability-card .time {
+  font-weight: 900;
+  color: var(--red);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.availability-card p {
+  color: var(--gray);
+}
+
+/* SERVICE AREA */
+
+.service-area {
+  background: var(--white);
+}
+
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.area-card {
+  background: var(--dark-blue);
+  color: var(--white);
+  border-left: 6px solid var(--red);
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.area-note {
+  margin-top: 16px;
+}
+
+/* RATES */
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.rates-table th {
+  background: var(--blue);
+  color: var(--white);
+  text-transform: uppercase;
+  padding: 14px 10px;
+  font-size: 0.9rem;
+}
+
+.rates-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  font-weight: 700;
+}
+
+.rates-table td:last-child {
+  color: var(--red);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.rate-note {
+  margin-top: 14px;
+  color: var(--gray);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* QUOTE PREVIEW */
+
+.quote-preview {
+  background: var(--dark-blue);
+  color: var(--white);
+}
+
+.quote-preview .section-title h2,
+.quote-preview .section-title p {
+  color: var(--white);
+}
+
+.quote-preview-card {
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.quote-preview-card h3 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  color: var(--blue);
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.quote-preview-card p {
+  color: var(--gray);
+  margin-bottom: 18px;
+}
+
+.quote-preview-card .btn {
+  width: 100%;
+}
+
+.quote-small-note {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+/* QUOTE WIZARD PAGE */
+
+.wizard-hero {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding-bottom: 24px;
+}
+
+.wizard-hero .section-title h2,
+.wizard-hero .section-title p {
+  color: var(--white);
+}
+
+.wizard-section {
+  background: var(--light);
+}
+
+.wizard-form {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.wizard-progress {
+  width: 100%;
+  height: 10px;
+  background: #e5e5e5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.wizard-progress-bar {
+  height: 100%;
+  width: 9.09%;
+  background: var(--red);
+  border-radius: 999px;
+  transition: 0.25s ease;
+}
+
+.wizard-step {
+  display: none;
+}
+
+.wizard-step.active {
+  display: block;
+}
+
+.wizard-step h2 {
+  font-family: var(--font-heavy);
+  color: var(--blue);
+  text-transform: uppercase;
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.option-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.option-card {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  font-weight: 900;
+  text-align: left;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.option-card.selected {
+  border-color: var(--red);
+  background: #fff1f2;
+  color: var(--red);
+}
+
+.form-field {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: var(--font-main);
+  margin-bottom: 12px;
+}
+
+textarea.form-field {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.wizard-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.wizard-buttons .btn {
+  flex: 1;
+}
+
+.summary-box {
+  background: var(--light);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  color: var(--gray);
+}
+
+.summary-box strong {
+  color: var(--black);
+}
+
+.file-note {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+/* ABOUT + FOOTER */
+
+.about-box {
+  background: var(--light);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+
+.about-box h2 {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  color: var(--blue);
+  font-size: 2.3rem;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.about-box p {
+  color: var(--gray);
+  margin-top: 12px;
+}
+
+.footer {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 34px 20px;
+}
+
+.footer-logo {
+  width: 130px;
+  margin: 0 auto 12px;
+}
+
+.phone-large {
+  font-family: var(--font-heavy);
+  color: var(--red);
+  font-size: 2.3rem;
+  margin: 10px 0;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--blue);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 100;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.bottom-bar a {
+  min-height: 66px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.bottom-bar a:last-child {
+  border-right: none;
+}
+
+.bottom-bar span {
+  font-size: 1.2rem;
+}
+
+/* INTRO ANIMATION */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.intro-logo {
+  width: min(85vw, 420px);
+  animation: slamIn 1.1s cubic-bezier(0.2, 1.4, 0.35, 1) forwards;
+}
+
+.intro-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes slamIn {
+  0% {
+    opacity: 0;
+    transform: scale(2.5) rotate(-8deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(0.82) rotate(2deg);
+  }
+
+  78% {
+    transform: scale(1.08) rotate(-1deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (min-width: 481px) {
+  body {
+    padding: 0;
+  }
+}
+
+/* Material additions: deliberately blank photo slot and uncropped Mafia art. */
+.material-photo-blank { background: #fff; }
+.material-modal-img[hidden] { display: none; }
+.material-modal-img[hidden] + .material-modal-body { padding-top: 60px; }
+.material-inquiry-card { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; align-self: start; }
+.material-inquiry-card img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+
+/* Top-align material content in equal-height grid rows. */
+button.material-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+button.material-card > .material-img {
+  flex: none;
+}
+
+/* Finish the two-column phone grid with one centered square. */
+@media (max-width: 480px) {
+  .material-grid > .material-inquiry-card {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
+  }
+}
+
+/* Quote page compatibility layer
+   The current quote.html uses newer class names than the original wizard CSS.
+   This file restores the intended mobile-first quote experience without
+   changing the homepage styles. */
+
+.wizard-hero {
+  padding: 34px 18px 24px;
+  background: linear-gradient(145deg, var(--dark-blue), var(--blue));
+  color: var(--white);
+}
+
+.wizard-hero .section-title {
+  margin-bottom: 0;
+}
+
+.wizard-hero .section-title .small {
+  color: #ffccd0;
+}
+
+.wizard-hero .section-title h2,
+.wizard-hero .section-title p {
+  color: var(--white);
+}
+
+.wizard-hero .section-title h2 {
+  font-size: clamp(2.2rem, 10vw, 3.2rem);
+}
+
+.wizard-section {
+  padding: 22px 14px 105px;
+  background: var(--light);
+}
+
+#quoteWizard.wizard-form {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  border: 1px solid rgba(6, 43, 99, 0.08);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.wizard-progress {
+  width: 100%;
+  height: 10px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dde2e9;
+}
+
+.wizard-progress-bar {
+  width: 9.09%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--red), #e33b46);
+  transition: width 0.25s ease;
+}
+
+.wizard-step {
+  display: none;
+}
+
+.wizard-step.active {
+  display: block;
+  animation: quote-step-in 0.22s ease;
+}
+
+@keyframes quote-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wizard-step h3 {
+  margin: 0 0 18px;
+  color: var(--blue);
+  font-family: var(--font-heavy);
+  font-size: clamp(1.75rem, 7vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.choice-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 15px;
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--dark-blue);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.choice-btn:hover,
+.choice-btn:focus-visible {
+  border-color: var(--red);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
+}
+
+.choice-btn:focus-visible {
+  outline: 3px solid rgba(181, 22, 34, 0.22);
+  outline-offset: 2px;
+}
+
+.choice-btn.selected {
+  border-color: var(--red);
+  background: #fff0f1;
+  color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.wizard-step label {
+  display: block;
+  margin: 0 0 16px;
+  color: var(--dark-blue);
+  font-weight: 900;
+}
+
+.wizard-step input,
+.wizard-step select,
+.wizard-step textarea {
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  font-weight: 500;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.wizard-step input,
+.wizard-step select {
+  min-height: 52px;
+}
+
+.wizard-step textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.wizard-step input:focus,
+.wizard-step select:focus,
+.wizard-step textarea:focus {
+  border-color: var(--blue);
+  outline: 3px solid rgba(6, 43, 99, 0.14);
+}
+
+.date-field {
+  margin-top: 18px !important;
+}
+
+.form-note-dark {
+  margin-top: 15px;
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.photo-upload-box {
+  display: none;
+  margin-top: 18px;
+  padding: 18px;
+  border: 2px dashed #aeb8c7;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.photo-upload-box.show {
+  display: block;
+}
+
+.photo-upload-box h4 {
+  margin-bottom: 7px;
+  color: var(--blue);
+  font-family: var(--font-heavy);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.photo-upload-box > p {
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.upload-card {
+  display: block;
+  margin: 12px 0 0 !important;
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--blue);
+  color: var(--white) !important;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-card input[type="file"] {
+  margin-top: 10px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: var(--white);
+  color: var(--black);
+}
+
+.review-box {
+  margin-bottom: 18px;
+  padding: 17px;
+  border: 1px solid #d9dee6;
+  border-left: 5px solid var(--red);
+  border-radius: 12px;
+  background: #f7f8fa;
+  color: var(--gray);
+}
+
+.review-box p {
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.review-box p:last-child {
+  margin-bottom: 0;
+}
+
+.review-box strong {
+  color: var(--dark-blue);
+}
+
+.wizard-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.wizard-controls .btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 14px;
+}
+
+.wizard-step > .btn[type="submit"] {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (min-width: 560px) {
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #quoteWizard.wizard-form {
+    padding: 26px;
+  }
+}
+
+@media (min-width: 760px) {
+  .wizard-section {
+    padding-top: 32px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+[hidden]{display:none!important}.test-banner{position:relative;background:#fff4d5;color:#342500;padding:12px 16px;text-align:center;font:700 14px/1.45 system-ui}.test-banner small{display:block;font-weight:500}.test-capacity{margin:12px 0;padding:12px;border:1px solid #d5dce4;border-radius:8px;background:#f0f4fa;color:#102642}.logo-wrap{color:inherit;font-weight:900;text-decoration:none}</style>
+  
+</head>
+
+<body>
+  <div class="test-banner" id="privateDemoBanner">TEST COPY — NOT LIVE<small>No emails, analytics, or real quote requests. Use sample details only.</small></div><div class="page">
+
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo-wrap" aria-label="Haulin Ass ETS ASSets home">
+          <span>HAULIN ASSETS MAFIA</span>
+        </a>
+
+        
+      </div>
+
+      
+    </header>
+
+    <main>
+      <section class="wizard-hero">
+        <div class="section-title">
+          <div class="small">Quick Quote</div>
+          <h2>How can we help?</h2>
+          <p>
+            Answer a few quick questions and we’ll help figure out the right truck,
+            material, and hauling setup for the job.
+          </p>
+        </div>
+      </section>
+
+      <section class="wizard-section">
+        <p style="padding:0 10px">We use your contact details, delivery address, and any photos to review your request and follow up. Upload jobsite photos only, not IDs or payment information.</p><form id="quoteWizard" class="wizard-form" action="#" method="POST" novalidate>
+
+          <div class="wizard-progress">
+            <div class="wizard-progress-bar" id="progressBar"></div>
+          </div>
+
+          <!-- STEP 1 -->
+          <div class="wizard-step active" data-step="1">
+            <h3>What are you needing?</h3>
+
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Material Delivery">
+                Material Delivery
+              </button>
+
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Driveway / Road Material">
+                Driveway / Road Material
+              </button>
+
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Jobsite Material">
+                Jobsite Material
+              </button>
+
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Haul-Off / Removal">
+                Haul-Off / Removal
+              </button>
+
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Dump Truck Hauling">
+                Dump Truck Hauling
+              </button>
+
+              <button type="button" class="choice-btn" data-name="What They Need" data-value="Not Sure">
+                Not Sure
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="wizard-step" data-step="2" data-multiple="true">
+            <h3>What is this job for?</h3>
+
+            <div class="choice-grid">
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Driveway">Driveway</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Parking Area">Parking Area</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Jobsite Entrance">Jobsite Entrance</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Pad Buildup">Pad Buildup</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Yard / Landscaping">Yard / Landscaping</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Drainage">Drainage</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Muddy Area">Muddy Area</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Farm / Shop Road">Farm / Shop Road</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Construction Project">Construction Project</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Cleanup / Removal">Cleanup / Removal</button>
+<button type="button" class="choice-btn" data-name="Job Purpose" data-value="Other / Not Sure">Other / Not Sure</button>
+</div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="wizard-step" data-step="3" data-multiple="true">
+            <h3 id="materialQuestion">What material are you looking for?</h3><p class="test-capacity" id="capacityNote" hidden>Cleanup/removal: 20–21 ton, 15–16 yard tandem trucks available.</p><p id="materialNote" class="form-note-dark" hidden></p>
+
+            <div class="choice-grid">
+<button type="button" class="choice-btn" data-name="Material" data-value="Crushed Blue Shale">Crushed Blue Shale</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Crusher Run Quarry Gravel">Crusher Run Quarry Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="57 Quarry Gravel">57 Quarry Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="2” Quarry Gravel">2” Quarry Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Brown Shale">Brown Shale</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Clay Fill Dirt">Clay Fill Dirt</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Screened Topsoil">Screened Topsoil</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Unscreened Topsoil">Unscreened Topsoil</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Compost">Compost</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Mulch">Mulch</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Decorative Pea Gravel">Decorative Pea Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="1” Quarry Gravel">1” Quarry Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Dirty Crusher Run Quarry Gravel">Dirty Crusher Run Quarry Gravel</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Not applicable — haul-off only">Not applicable — haul-off only</button>
+<button type="button" class="choice-btn" data-name="Material" data-value="Not Sure / Other">Not Sure / Other</button>
+</div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="wizard-step" data-step="4" data-multiple="true">
+            <h3>What do you need done?</h3>
+
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-name="Service Needed" data-value="Deliver Only">
+                Deliver Only
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Service Needed" data-value="Spread It">
+                Spread It
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Service Needed" data-value="Haul It Away">
+                Haul It Away
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Service Needed" data-value="Load / Move Material">
+                Load / Move Material
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Service Needed" data-value="Not Sure Yet">
+                Not Sure Yet
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="wizard-step" data-step="5">
+            <h3>How many loads?</h3>
+
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-name="Estimated Loads" data-value="1 Load">
+                1 Load
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Estimated Loads" data-value="2 Loads">
+                2 Loads
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Estimated Loads" data-value="3+ Loads">
+                3+ Loads
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Estimated Loads" data-value="Not Sure">
+                Not Sure
+              </button>
+            </div>
+
+            <p class="form-note-dark">
+              Not sure? No problem. We can help figure it out.
+            </p>
+          </div>
+
+          <!-- STEP 6 -->
+          <div class="wizard-step" data-step="6">
+            <h3>Where is the job?</h3>
+
+            <label>
+              Delivery Address / Job Location
+              <input
+                type="text"
+                name="Delivery Address / Job Location"
+                placeholder="Address, road name, or general area"
+                required
+              />
+            </label>
+
+            <label>
+              County
+              <select name="County">
+                <option value="">Choose county</option>
+                <option>Washington County</option>
+                <option>Greene County</option>
+                <option>Sullivan County</option>
+                <option>Carter County</option>
+                <option>Unicoi County</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- STEP 7 -->
+          <div class="wizard-step" data-step="7" data-multiple="true">
+            <h3>Can a dump truck access the area?</h3>
+
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Yes, Easy Access">
+                Yes, Easy Access
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Tight Driveway">
+                Tight Driveway
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Muddy / Soft Ground">
+                Muddy / Soft Ground
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Steep Driveway">
+                Steep Driveway
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Low Wires / Trees">
+                Low Wires / Trees
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Truck Access" data-value="Not Sure">
+                Not Sure
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 8 -->
+          <div class="wizard-step" data-step="8">
+            <h3>When do you need it?</h3>
+
+            <div class="choice-grid">
+              <button type="button" class="choice-btn" data-name="Timing" data-value="As Soon As Possible">
+                As Soon As Possible
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Timing" data-value="This Week">
+                This Week
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Timing" data-value="This Weekend">
+                This Weekend
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Timing" data-value="Specific Date">
+                Specific Date
+              </button>
+
+              <button type="button" class="choice-btn" data-name="Timing" data-value="Just Getting a Price">
+                Just Getting a Price
+              </button>
+            </div>
+
+            <label class="date-field" id="requestedDateField" hidden style="display:none">
+              Requested delivery date
+              <input type="date" name="Specific Date" id="requestedDate" disabled aria-label="Requested delivery date" />
+              <small style="font-weight:400">Select your preferred date. TJ will confirm availability.</small>
+            </label>
+          </div>
+
+          <!-- STEP 9 -->
+          <div class="wizard-step" data-step="9">
+            <h3>Do you have photos?</h3>
+
+            <div class="choice-grid">
+              <button
+                type="button"
+                class="choice-btn photo-choice"
+                data-name="Photos"
+                data-value="Yes, I can send photos"
+                data-show-photos="true"
+              >
+                Yes, I Can Send Photos
+              </button>
+
+              <button
+                type="button"
+                class="choice-btn photo-choice"
+                data-name="Photos"
+                data-value="No photos"
+                data-show-photos="false"
+              >
+                No Photos
+              </button>
+            </div>
+
+            <div class="photo-upload-box" id="photoUploadBox">
+              <h4>Add Photos</h4>
+
+              <p>
+                Take or upload photos of the driveway, jobsite, material, or truck access area.
+              </p>
+
+              <label class="upload-card">
+                Take Photo
+                <input
+                  type="file"
+                  name="Take Photo"
+                  accept="image/*"
+                  capture="environment"
+                />
+              </label>
+
+              <label class="upload-card">
+                Upload Photos
+                <input
+                  type="file"
+                  name="Uploaded Photos"
+                  accept="image/*"
+                  multiple
+                />
+              </label>
+
+              <div id="photoPreview" aria-live="polite" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div><p id="photoStatus" role="status"></p>
+              <p class="form-note-dark">
+                Up to 3 photos. Photos are compressed on your phone and held only in this page until you submit.
+              </p>
+            </div>
+          </div>
+
+          <!-- STEP 10 -->
+          <div class="wizard-step" data-step="10">
+            <h3>Your contact info</h3>
+
+            <label>
+              Name
+              <input type="text" name="Name" placeholder="Your name" required />
+            </label>
+
+            <label>
+              Phone Number
+              <input type="tel" name="Phone Number" placeholder="Best phone number" required />
+            </label>
+
+            <label>
+              Email Optional
+              <input type="email" name="Email" placeholder="Email address, optional" />
+            </label>
+
+            <label>
+              Can We Text You About This Quote?
+              <select name="Text Permission">
+                <option value="">Choose one</option>
+                <option>Yes, text is fine</option>
+                <option>Call only</option>
+                <option>Email only</option>
+              </select>
+            </label>
+
+            <label>
+              Best Way To Contact You
+              <select name="Best Contact Method">
+                <option value="">Choose one</option>
+                <option>Call</option>
+                <option>Text</option>
+                <option>Email</option>
+              </select>
+            </label>
+
+            <label>
+              Extra Details
+              <textarea
+                name="Extra Details"
+                placeholder="Tell us anything else we should know about the job, driveway, access, number of loads, timing, or material."
+              ></textarea>
+            </label>
+          </div>
+
+          <!-- STEP 11 -->
+          <div class="wizard-step" data-step="11">
+            <h3>Review Request</h3>
+
+            <div class="review-box" id="reviewBox">
+              Your quote details will show here.
+            </div>
+
+            <p class="form-note-dark">
+              This is an estimate request only. Final pricing must be confirmed before delivery.
+            </p>
+
+            <button class="btn btn-red" type="submit" disabled>Simulate quote request</button>
+          </div>
+
+          <p id="wizardStatus" role="status" aria-live="polite" style="white-space:pre-wrap; margin:12px 0; font-weight:600"></p>
+          <div class="wizard-controls">
+            <button type="button" class="btn btn-blue" id="backBtn">Back</button>
+            <button type="button" class="btn btn-red" id="nextBtn">Next</button>
+          </div>
+
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  
+
+  
+  
+<script>
+const allowed=['What They Need','Job Purpose','Material','Service Needed','Estimated Loads','Delivery Address / Job Location','County','Truck Access','Timing','Specific Date','Photos','Name','Phone Number','Email','Text Permission','Best Contact Method','Extra Details'];
+function validatePayload(p){
+ if(!p||typeof p!=='object'||!/^HA-TEST-[0-9a-f-]{36}$/i.test(p.id||'')||!p.details||!Array.isArray(p.photos)||p.photos.length>5)throw Error('Invalid test request.');
+ const d=p.details;for(const [k,v] of Object.entries(d)){if(!allowed.includes(k)||typeof v!=='string'||v.length>(k==='Extra Details'?2000:500))throw Error('Invalid field: '+k);}
+ for(const k of ['What They Need','Job Purpose','Material','Service Needed','Estimated Loads','Delivery Address / Job Location','Truck Access','Timing','Photos','Name','Phone Number'])if(!d[k]?.trim())throw Error('Missing '+k);
+ if(!/^[+() .0-9-]{10,30}$/.test(d['Phone Number'])||d['Phone Number'].replace(/\D/g,'').length<10)throw Error('Invalid phone.');
+ if(d.Email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.Email))throw Error('Invalid email.');
+ if(d.Timing==='Specific Date'&&(!/^\d{4}-\d{2}-\d{2}$/.test(d['Specific Date']||'')||!Number.isFinite(Date.parse(d['Specific Date']))||new Date(d['Specific Date']).toISOString().slice(0,10)!==d['Specific Date']))throw Error('Invalid date.');
+ if(d.Photos==='No photos'&&p.photos.length||d.Photos==='Yes, I can send photos'&&!p.photos.length)throw Error('Photo selection mismatch.');
+ for(const ph of p.photos){if(typeof ph?.content!=='string'||ph.content.length>280000||ph.content.length%4!==0||!ph.content.startsWith('/9j/')||!/^[A-Za-z0-9+/]+={0,2}$/.test(ph.content))throw Error('Invalid or oversized JPEG.');}
+}
+
+function displayQuoteReference(id){
+ const prefix=String(id||'').replace(/^HA-(?:TEST-)?/i,'').replace(/-/g,'').slice(0,12).toUpperCase();
+ return /^[0-9A-F]{12}$/.test(prefix)?'HA-'+prefix.match(/.{4}/g).join('-'):'Not available';
+}
+
+
+
+'use strict';
+
+document.title='TEST | Haulin Assets Mafia Quote';
+const form=document.getElementById('quoteWizard'), steps=[...form.querySelectorAll('.wizard-step')], next=document.getElementById('nextBtn'), back=document.getElementById('backBtn'), status=document.getElementById('wizardStatus'), review=document.getElementById('reviewBox'), progress=document.getElementById('progressBar'), submit=form.querySelector('[type=submit]');
+let current=0,busy=false,sent=false,requestId=null;
+
+const MATERIAL_MAP={"Driveway":["Crushed Blue Shale","Crusher Run Quarry Gravel","57 Quarry Gravel"],"Parking Area":["Crushed Blue Shale","Crusher Run Quarry Gravel","57 Quarry Gravel"],"Jobsite Entrance":["Crushed Blue Shale","2” Quarry Gravel"],"Pad Buildup":["Brown Shale","Clay Fill Dirt"],"Yard / Landscaping":["Screened Topsoil","Unscreened Topsoil","Compost","Mulch","Decorative Pea Gravel"],"Drainage":["57 Quarry Gravel","1” Quarry Gravel","2” Quarry Gravel"],"Muddy Area":["Crushed Blue Shale","2” Quarry Gravel"],"Farm / Shop Road":["Brown Shale","Crushed Blue Shale"],"Construction Project":["Brown Shale","Crushed Blue Shale","Clay Fill Dirt","Dirty Crusher Run Quarry Gravel"],"Cleanup / Removal":[]};
+const OTHER_MATERIAL="Not Sure / Other", REMOVAL_MATERIAL="Not applicable — haul-off only";
+function optionsFor(jobs,map,other,removal){
+ const known=jobs.filter(j=>Object.prototype.hasOwnProperty.call(map,j));
+ const all=[...new Set(known.flatMap(j=>map[j]))];
+ if(known.length===1&&known[0]==="Cleanup / Removal")return [removal,other];
+ return [...all,other];
+}
+function syncMaterialChoices(){
+ const jobs=[...steps[1].querySelectorAll('.choice-btn.selected')].map(b=>b.dataset.value);
+ const allowed=new Set(optionsFor(jobs,MATERIAL_MAP,OTHER_MATERIAL,REMOVAL_MATERIAL));
+ for(const b of steps[2].querySelectorAll('.choice-btn')){
+  const visible=allowed.has(b.dataset.value);
+  b.hidden=!visible;b.disabled=!visible;
+  if(!visible){b.classList.remove('selected');b.setAttribute('aria-pressed','false');}
+ }
+ const cleanup=jobs.includes('Cleanup / Removal');
+ document.getElementById('capacityNote').hidden=!cleanup;
+ document.getElementById('materialQuestion').textContent=cleanup&&jobs.length===1?'Is this a haul-off / removal request?':'What material are you looking for?';
+ const note=document.getElementById('materialNote');
+ note.textContent=jobs.includes('Jobsite Entrance')?'Test note: TJ’s wording “Crusher” is unconfirmed. No additional crusher material has been assumed.':jobs.includes('Other / Not Sure')?'Select Not Sure / Other and describe your needs in Extra Details.':'';
+ note.hidden=!note.textContent;
+}
+
+const photos=[], photoPreview=document.getElementById('photoPreview'), photoStatus=document.getElementById('photoStatus');
+let photoBusy=false,photoGeneration=0,deliverySnapshot=null,deliveryFingerprint=null,deliveryAccepted=false;
+const photoInputs=[...form.querySelectorAll('input[type=file]')];
+function renderPhotos(){photoPreview.replaceChildren(...photos.map((photo,i)=>{const tile=document.createElement('div'), img=document.createElement('img'),remove=document.createElement('button');img.src='data:image/jpeg;base64,'+photo.content;img.alt='Job photo '+(i+1);img.style.cssText='width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';remove.type='button';remove.textContent='Remove photo '+(i+1);remove.style.cssText='width:100%;padding:8px';remove.onclick=()=>{photos.splice(i,1);renderPhotos();};tile.append(img,remove);return tile;}));}
+async function compress(file){if(file.size>25*1024*1024)throw Error('Photo is too large to open. Choose a smaller image.');const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let max=1000;for(let n=0;n<5;n++){const ratio=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);const s=c.toDataURL('image/jpeg',.72-n*.07).split(',')[1];if(s&&s.length<=280000)return {content:s};max=Math.round(max*.8);}throw Error('Could not compress photo. Choose a smaller image.');}finally{URL.revokeObjectURL(url);}}
+photoInputs.forEach(input=>input.addEventListener('change',async()=>{if(photoBusy)return;const files=[...input.files];input.value='';if(!files.length)return;photoBusy=true;const generation=photoGeneration;photoInputs.forEach(x=>x.disabled=true);photoStatus.textContent='Preparing photos…';let errors=[];try{for(const file of files){if(generation!==photoGeneration)break;if(photos.length>=3){errors.push('Maximum 3 photos.');break;}try{const photo=await compress(file);if(generation===photoGeneration)photos.push(photo);}catch(e){errors.push('Could not open a photo. Try JPEG or PNG. '+e.message);}}}finally{photoBusy=false;photoInputs.forEach(x=>x.disabled=false);renderPhotos();photoStatus.textContent=errors.join(' ')||photos.length+' photo(s) ready.';}}));
+
+const dateField=document.getElementById('requestedDateField'),dateInput=document.getElementById('requestedDate');
+const todayParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+const datePart=k=>todayParts.find(x=>x.type===k).value;
+dateInput.min=[datePart('year'),datePart('month'),datePart('day')].join('-');
+function syncDate(){const on=steps[7].querySelector('[data-value="Specific Date"].selected')!==null;dateField.hidden=!on;dateField.style.display=on?'':'none';dateInput.disabled=!on;dateInput.required=on;if(!on)dateInput.value='';}
+function message(t){status.textContent=t;}
+function show(i){current=i;syncMaterialChoices();steps.forEach((s,j)=>s.classList.toggle('active',j===i));progress.style.width=((i+1)/steps.length*100)+'%';back.style.display=i===0?'none':'inline-flex';next.style.display=i===steps.length-1?'none':'inline-flex';message('');if(i===steps.length-1)renderReview();}
+function collect(){const data={};for(const step of steps){const selected=[...step.querySelectorAll('.choice-btn.selected')];for(const b of selected){const k=b.dataset.name;data[k]=data[k]?data[k]+', '+b.dataset.value:b.dataset.value;}for(const el of step.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')){if(!el.disabled&&el.name&&el.value.trim())data[el.name]=el.value.trim();}}if(data.Timing!=='Specific Date')delete data['Specific Date'];return data;}
+function validate(i){const s=steps[i], choices=s.querySelectorAll('.choice-btn');if(choices.length&&!s.querySelector('.choice-btn.selected'))return 'Please choose an answer before continuing.';
+for(const el of s.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')){if(!el.disabled&&(!el.checkValidity()||(el.required&&!el.value.trim())))return 'Please enter a valid '+(el.name||'answer')+'.';}
+const d=collect();if(i===8&&photoBusy)return 'Please wait for photo preparation.';if(i===8&&d.Photos==='Yes, I can send photos'&&!photos.length)return 'Add a photo or select No Photos.';if(i===7&&d.Timing==='Specific Date'&&!d['Specific Date'])return 'Please enter your requested date.';
+if(i===9){if((d['Phone Number']||'').replace(/\D/g,'').length<10)return 'Please enter a valid phone number.';if((d['Best Contact Method']==='Email'||d['Text Permission']==='Email only')&&!d.Email)return 'Please enter an email address for email contact.';if(d['Text Permission']==='Call only'&&d['Best Contact Method']==='Text')return 'Please choose consistent contact preferences.';}return '';}
+function advance(){const err=validate(current);if(err){message(err);return;}if(current<steps.length-1)show(current+1);}
+function renderReview(){review.replaceChildren(...Object.entries(collect()).map(([k,v])=>{const p=document.createElement('p'),b=document.createElement('strong');b.textContent=k+': ';p.append(b,document.createTextNode(v));return p;}));if(photos.length){const note=document.createElement('p');note.textContent=photos.length+' photo(s) attached to preview';review.append(note);}}
+form.querySelectorAll('.choice-btn').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(busy||sent||b.disabled)return;const s=b.closest('.wizard-step'),multi=s.dataset.multiple==='true',was=b.classList.contains('selected');if(!multi||/not sure/i.test(b.dataset.value)){s.querySelectorAll('.choice-btn').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});}else{s.querySelectorAll('.choice-btn').forEach(x=>{if(/not sure/i.test(x.dataset.value)){x.classList.remove('selected');x.setAttribute('aria-pressed','false');}});}const on=multi?!was:true;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));message('');if(s===steps[1])syncMaterialChoices();if(current===7)syncDate();if(b.classList.contains('photo-choice')){const on=b.dataset.showPhotos==='true';document.getElementById('photoUploadBox').classList.toggle('show',on);if(!on){photoGeneration++;photos.splice(0);renderPhotos();photoStatus.textContent='';}}else if(!multi&&current!==7)advance();});});
+next.addEventListener('click',()=>{if(!busy&&!sent)advance();});back.addEventListener('click',()=>{if(!busy&&!sent&&current>0)show(current-1);});
+const verifyArea=document.createElement('div');
+const testMode=true;
+if(!testMode)document.querySelector('#privateDemoBanner')?.remove();
+verifyArea.id='quoteVerification';
+verifyArea.setAttribute('aria-label','Spam verification');
+submit.before(verifyArea);
+const showReview=renderReview;
+renderReview=function(){showReview();verifyArea.textContent='Private demo: verification and delivery are simulated.';};
+
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(busy||sent||current!==steps.length-1)return;
+ for(let i=0;i<steps.length-1;i++){const err=validate(i);if(err){show(i);message(err);return;}}
+ try{
+  const details=collect(),fingerprint=JSON.stringify({details,photos});
+  if(deliveryFingerprint!==fingerprint){
+   const uuid=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('').replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
+   requestId='HA-'+uuid;deliverySnapshot={id:requestId,details,photos:[...photos]};deliveryFingerprint=fingerprint;
+  }
+  validatePayload({...deliverySnapshot,id:deliverySnapshot.id.replace(/^HA-/,'HA-TEST-')});
+  sent=true;submit.disabled=true;message('Demo complete. Reference '+displayQuoteReference(requestId)+'. Nothing was emailed.'); 
+ }catch(e){message('Demo validation: '+e.message);}
+});
+syncDate();show(0);submit.disabled=false;
+
+</script>
+</body>
+</html>
