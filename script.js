@@ -42,6 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "Rock comes in sizes from ½ inch to surge stone. Size and type can affect price and availability. The right choice depends on the job site and what you’re using it for."
     },
 
+    "pea-gravel": {
+      title: "Pea Gravel",
+      img: "material-thumbs/pea-gravel-delivery.jpg",
+      description: "Decorative pea gravel is a small, rounded gravel commonly used for landscaping and decorative ground cover.",
+      uses: "Landscaping, decorative areas, garden paths, and walkways.",
+      notes: "Available on weekdays. Call to confirm availability, material suitability, and delivered pricing."
+    },
+
     "fill-dirt": {
       title: "Fill Dirt",
       img: "fill-dirt.png",
